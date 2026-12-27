@@ -24,3 +24,7 @@ Ubuntu 26.04.1 x86_64, 2026-12-27. Development build from RELEASE.json.
 - A single checksum downloaded with the image provides no independent authenticity guarantee. Check the publisher's signed checksums where available.
 
 GitHub Actions ran the automated suite and DEB checks on both native Ubuntu 24.04 runner architectures. The signed Pages archive served matching AMD64 and ARM64 packages to the APT client.
+
+## Beta 2
+
+The display test in tests/ui.py uses fixture device records. It checks the compact layout, image validation, selection persistence, removal while another drive remains, the six modes and the verification preference. It opens no block devices. Use GSK_RENDERER=cairo xvfb-run -a python3 tests/ui.py.

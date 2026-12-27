@@ -1,6 +1,6 @@
 name: flashkit
 title: FlashKit
-version: '1.0.0-beta.1'
+version: '1.0.0-beta.2'
 base: core24
 grade: devel
 confinement: strict

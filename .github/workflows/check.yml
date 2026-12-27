@@ -21,9 +21,10 @@ jobs:
           persist-credentials: false
       - run: |
           sudo apt-get update
-          sudo apt-get install -y python3-gi python3-yaml gir1.2-adw-1 gettext appstream lintian desktop-file-utils fdisk dosfstools ntfs-3g exfatprogs 7zip mtools wimtools genisoimage
+          sudo apt-get install -y python3-gi python3-yaml gir1.2-adw-1 gettext appstream lintian desktop-file-utils xvfb xauth fdisk dosfstools ntfs-3g exfatprogs 7zip mtools wimtools genisoimage
           /usr/bin/python3 -m compileall -q core.py main.py jobs.py
           /usr/bin/python3 -m unittest discover -s tests -v
+          GSK_RENDERER=cairo xvfb-run -a /usr/bin/python3 tests/ui.py
           ./build.sh
           git diff --exit-code
           desktop-file-validate data/flashkit.desktop

@@ -49,7 +49,7 @@ FlashKit is a modern, native and open-source USB flashing utility for Linux. Cre
 
 GPL-3.0-or-later · [Website](https://github.com/nullxdead/FlashKit) · [Issues](https://github.com/nullxdead/FlashKit/issues)
 
-Use data/512.png, docs/banner.png and the three screenshots. The public name flashkit is registered. Revisions 2 and 3 were released in latest/beta. Keep strict confinement. Request review for [udisks2](https://snapcraft.io/docs/reference/interfaces/udisks2-interface/). The application lists external devices and requests an exclusive descriptor for a confirmed target under host Polkit. It does not need an unrestricted block-devices plug. Desktop and display plugs serve GTK, home and removable-media allow selecting local images. Test manual connections before requesting automatic access.
+Use data/512.png, docs/banner.png and the three screenshots. The public name flashkit is registered. The first accepted revisions were 2 and 3 on latest/beta. Keep strict confinement. Request review for [udisks2](https://snapcraft.io/docs/reference/interfaces/udisks2-interface/). The application lists external devices and requests an exclusive descriptor for a confirmed target under host Polkit. It does not need an unrestricted block-devices plug. Desktop and display plugs serve GTK, home and removable-media allow selecting local images. Test manual connections before requesting automatic access.
 
 After successful review and installation tests, enable SNAP_APPROVED with restricted SNAPCRAFT_STORE_CREDENTIALS. Current commands:
 
@@ -62,3 +62,5 @@ sudo snap connect flashkit:removable-media
 ## Flatpak and Flathub
 
 The manifest and standalone bundles are for local development. No Flathub submission has been made. The application, documentation, original graphics, packaging and manifest were generated with AI assistance throughout the initial development process. Under the [Flathub generative AI policy](https://docs.flathub.org/docs/for-app-authors/requirements/#generative-ai-policy), a human maintainer must independently author a compliant manifest without AI assistance, disclose AI-generated material, and handle submission and review personally. Do not submit this manifest or generated variants.
+
+The optional flashkit-apt-source.deb contains only the pinned public key, DEB822 source and package preferences. Check its digest against an independently verified maintainer release before installing. Use sudo apt purge flashkit-apt-source to remove this managed source. The manual installation and configuration package are alternatives.

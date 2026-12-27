@@ -213,3 +213,30 @@ msgid "Bad label"
 msgstr ""
 "Введіть від 1 до 11 латинських літер, цифр, пробілів, дефісів або "
 "підкреслень."
+
+msgid "Choose a disk image"
+msgstr "Виберіть образ диска"
+
+msgid "Drop files here"
+msgstr "Перетягніть сюди ISO, IMG, XZ, GZ або BZ2"
+
+msgid "Browse"
+msgstr "Відкрити файл"
+
+msgid "Replace"
+msgstr "Замінити образ"
+
+msgid "Write settings"
+msgstr "Параметри запису"
+
+msgid "Verify after writing"
+msgstr "Перевірити після запису"
+
+msgid "Waiting for an image"
+msgstr "Виберіть образ для запису"
+
+msgid "Ready to write"
+msgstr "Можна починати запис"
+
+msgid "No devices"
+msgstr "Немає пристроїв"

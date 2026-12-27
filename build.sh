@@ -8,7 +8,7 @@ install_app(){
  local root="$1$2" app="$1$2/share/flashkit"
  install -d "$app/data" "$root/bin"
  install -m644 core.py jobs.py main.py RELEASE.json "$app"
- install -m644 data/icon.svg "$app/data"
+ install -m644 data/icon.svg data/flight.svg data/style.css "$app/data"
  for lang in po/*.po; do
   l=$(basename "$lang" .po)
   mkdir -p "$app/locale/$l/LC_MESSAGES"

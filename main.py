@@ -60,14 +60,28 @@ def combo(group, title, items):
 class Window(Adw.ApplicationWindow):
     def __init__(self, app):
         super().__init__(
-            application=app, title="FlashKit", default_width=580, default_height=650
+            application=app, title="FlashKit", default_width=714, default_height=706
         )
         self.busy = False
         self.devices = []
+        self.reselect = False
         self.path = self.sums = None
         self.css = Gtk.CssProvider()
         Gtk.StyleContext.add_provider_for_display(self.get_display(), self.css, 800)
+        self.add_css_class("flash")
+        self.image_ok = False
+        self.message = None
         self.style()
+
+        def theme(manager, *_args):
+            if manager.get_dark():
+                self.add_css_class("dark")
+            else:
+                self.remove_css_class("dark")
+
+        manager = Adw.StyleManager.get_default()
+        manager.connect("notify::dark", theme)
+        theme(manager)
         toolbar = Adw.ToolbarView()
         self.set_content(toolbar)
         header = Adw.HeaderBar()
@@ -101,46 +115,112 @@ class Window(Adw.ApplicationWindow):
             if key:
                 app.set_accels_for_action(nameid, [key])
         self.menu = Gtk.MenuButton(icon_name="open-menu-symbolic", menu_model=menu)
+        header.set_title_widget(Gtk.Box())
+        brand = Gtk.Box(spacing=8)
+        icon = Gtk.Image.new_from_file(str(HOME / "data/icon.svg"))
+        icon.set_pixel_size(32)
+        brand.append(icon)
+        brand.append(Gtk.Label(label="FlashKit", css_classes=["brand"]))
+        brand.append(
+            Gtk.Label(label=VERSION, css_classes=["version"], valign=Gtk.Align.CENTER)
+        )
+        header.pack_start(brand)
         header.pack_end(self.menu)
+        self.history_btn = Gtk.Button(
+            icon_name="document-open-recent-symbolic", tooltip_text=_("History")
+        )
+        self.history_btn.connect("clicked", lambda *_: self.history())
+        header.pack_end(self.history_btn)
         outer = box()
         toolbar.set_content(
             Gtk.ScrolledWindow(
-                child=Adw.Clamp(child=outer, maximum_size=560),
-                hscrollbar_policy=Gtk.PolicyType.NEVER,
+                child=Adw.Clamp(
+                    child=outer, maximum_size=760, tightening_threshold=720
+                ),
+                hscrollbar_policy=Gtk.PolicyType.AUTOMATIC,
             )
         )
-        logo = Gtk.Image.new_from_file(str(HOME / "data/icon.svg"))
-        logo.set_pixel_size(66)
-        outer.append(logo)
-        outer.append(
-            Gtk.Label(label="Flash anything. Boot anywhere.", css_classes=["title-2"])
-        )
-        self.form = Gtk.Box(
-            orientation=Gtk.Orientation.VERTICAL, spacing=14, margin_top=9
-        )
+        self.form = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=19)
         outer.append(self.form)
+        self.image = Gtk.Button(
+            css_classes=["hero"], tooltip_text=_("Open image") + "  Ctrl+O"
+        )
+        self.image.connect("clicked", lambda *_: self.choose())
+        self.form.append(self.image)
+        banner = Gtk.Overlay()
+        self.image.set_child(banner)
+        self.image.update_property([Gtk.AccessibleProperty.LABEL], [_("Open image")])
+        self.art = Gtk.Picture.new_for_filename(str(HOME / "data/flight.svg"))
+        self.art.set_size_request(290, 176)
+        self.image.set_overflow(Gtk.Overflow.HIDDEN)
+        self.art.set_halign(Gtk.Align.END)
+        banner.set_child(Gtk.Box(height_request=176))
+        banner.add_overlay(self.art)
+        copy = Gtk.Box(
+            orientation=Gtk.Orientation.VERTICAL,
+            spacing=8,
+            margin_start=26,
+            margin_end=20,
+            valign=Gtk.Align.CENTER,
+        )
+        self.headline = Gtk.Label(
+            label=_("Choose a disk image"),
+            xalign=0,
+            ellipsize=3,
+            css_classes=["hero-title"],
+        )
+        self.caption = Gtk.Label(
+            label=_("Drop files here"), xalign=0, ellipsize=3, css_classes=["hero-sub"]
+        )
+        copy.append(self.headline)
+        copy.append(self.caption)
+        browse = Gtk.Box(
+            halign=Gtk.Align.START, margin_top=12, spacing=8, css_classes=["browse"]
+        )
+        browse.append(Gtk.Image(icon_name="folder-open-symbolic"))
+        self.browse = Gtk.Label(label=_("Browse"))
+        browse.append(self.browse)
+        copy.append(browse)
+        banner.add_overlay(copy)
+
+        copy.set_margin_end(274)
+        breakpoint = Adw.Breakpoint.new(
+            Adw.BreakpointCondition.parse("max-width: 604px")
+        )
+        breakpoint.add_setter(self.art, "visible", False)
+        breakpoint.add_setter(copy, "margin-end", 18)
+        breakpoint.add_setter(brand.get_last_child(), "visible", False)
+        breakpoint.add_setter(self.history_btn, "visible", False)
+        self.add_breakpoint(breakpoint)
+        self.set_size_request(360, 410)
+
+        def glyph(name):
+            return Gtk.Image(
+                icon_name=name,
+                pixel_size=20,
+                valign=Gtk.Align.CENTER,
+                css_classes=["glyph"],
+            )
+
         group = Adw.PreferencesGroup(title=_("Destination"))
         self.form.append(group)
-        self.disk = combo(group, _("USB drive"), [_("Connect a drive")])
+        self.disk = combo(group, _("USB drive"), [_("No devices")])
+        self.disk.add_prefix(glyph("drive-removable-media-symbolic"))
         self.disk.connect("notify::selected", self.update)
-        self.detail = Adw.ActionRow(
-            title=_("Partitions"), use_markup=False, subtitle_lines=2
-        )
+        self.detail = Adw.ExpanderRow(title=_("Partitions"), use_markup=False)
+        self.layout_info = Adw.ActionRow(title=_("Partitions"), use_markup=False)
+        self.detail.add_row(self.layout_info)
         group.add(self.detail)
-        group = Adw.PreferencesGroup(title=_("Source"))
+        group = Adw.PreferencesGroup(title=_("Write settings"))
         self.form.append(group)
-        self.image = Adw.ActionRow(
-            title=_("Open image"),
-            subtitle=_("Drop image"),
-            activatable=True,
-            use_markup=False,
-            title_lines=1,
-        )
-        self.image.add_prefix(Gtk.Image(icon_name="media-optical-symbolic"))
-        self.image.add_suffix(Gtk.Image(icon_name="document-open-symbolic"))
-        self.image.connect("activated", lambda *_: self.choose())
-        group.add(self.image)
         self.mode = combo(group, _("Mode"), MODES)
+        self.mode.add_prefix(glyph("preferences-system-symbolic"))
+        self.verify = Adw.SwitchRow(
+            title=_("Verify after writing"), active=prefs.get("verify", True)
+        )
+        self.verify.add_prefix(glyph("security-high-symbolic"))
+        self.verify.connect("notify::active", self.toggle_verify)
+        group.add(self.verify)
         self.options = Adw.PreferencesGroup()
         self.form.append(self.options)
         self.table = combo(self.options, _("Partition table"), ["GPT", "MBR"])
@@ -165,12 +245,23 @@ class Window(Adw.ApplicationWindow):
             label=_("Ready"),
         )
         self.bar = Gtk.ProgressBar(visible=False, show_text=True)
-        outer.append(self.bar)
-        outer.append(self.status)
+        footer = Gtk.Box(
+            orientation=Gtk.Orientation.VERTICAL, spacing=9, css_classes=["footer"]
+        )
+        footer.append(self.bar)
+        line = Gtk.Box(spacing=14)
+        footer.append(line)
+        self.status.set_hexpand(True)
+        self.status.set_xalign(0)
+        self.status.set_max_width_chars(48)
+        line.append(self.status)
         self.start = button(_("Start"), self.confirm)
-        self.start.set_css_classes(["pill", "suggested-action"])
-        outer.append(self.start)
-        self.mode.connect("notify::selected", self.update)
+        self.start.set_css_classes(["go"])
+        self.start.set_valign(Gtk.Align.CENTER)
+        self.start.get_child().set_ellipsize(3)
+        line.append(self.start)
+        toolbar.add_bottom_bar(footer)
+        self.mode.connect("notify::selected", self.change_mode)
         self.fs.connect("notify::selected", self.update)
         drop = Gtk.DropTarget.new(Gio.File, Gdk.DragAction.COPY)
         drop.connect("drop", lambda w, file, *a: self.load(file.get_path()))
@@ -192,13 +283,14 @@ class Window(Adw.ApplicationWindow):
         color = ["#7844db", "#2466bc", "#187559"][prefs.get("accent", 0)]
         self.css.load_from_data(
             (
-                "@define-color accent_bg_color "
-                + color
-                + "; .suggested-action, progress {background-color:"
-                + color
-                + ";color:white;}"
+                f"@define-color accent_bg_color {color};\n"
+                + (HOME / "data/style.css").read_text()
             ).encode()
         )
+
+    def toggle_verify(self, row, *args):
+        prefs["verify"] = row.get_active()
+        CONFIG.write_text(json.dumps(prefs))
 
     def refresh(self):
         if not self.busy and not self.scanning:
@@ -220,26 +312,41 @@ class Window(Adw.ApplicationWindow):
         if error:
             self.status.set_text(_("Sandbox") + " " + error if SANDBOX else error)
         if items != self.devices:
+            chosen = self.target()
             self.devices = items
+            self.reselect = bool(
+                items
+                and ((chosen and chosen not in items) or (not chosen and self.reselect))
+            )
             self.disk.set_model(
                 Gtk.StringList.new(
-                    [f"{d.model} · {GLib.format_size(d.size)}" for d in items]
-                    or [_("Connect a drive")]
+                    ([_("USB drive") + "…"] if self.reselect else [])
+                    + [f"{d.model} · {GLib.format_size(d.size)}" for d in items]
+                    or [_("No devices")]
                 )
             )
+            if chosen and chosen in items:
+                self.disk.set_selected(items.index(chosen))
+            elif chosen and items:
+                self.disk.set_selected(0)
             self.update()
 
     def target(self):
-        i = self.disk.get_selected()
-        return self.devices[i] if i < len(self.devices) else None
+        i = self.disk.get_selected() - int(self.reselect)
+        return self.devices[i] if 0 <= i < len(self.devices) else None
+
+    def change_mode(self, *args):
+        self.message = None
+        self.update()
 
     def update(self, *args):
         d = self.target()
         m = self.mode.get_selected()
         self.detail.set_visible(bool(d))
+        self.disk.set_sensitive(bool(self.devices))
         if d:
             self.detail.set_title(f"{d.node}  ·  {GLib.format_size(d.size)}")
-            self.detail.set_subtitle(
+            self.layout_info.set_subtitle(
                 "  ·  ".join(
                     f"{p.split('/')[-1]} {fs} {GLib.format_size(n)}"
                     for p, fs, n in d.parts
@@ -256,7 +363,17 @@ class Window(Adw.ApplicationWindow):
             advanced and (m in (2, 3) or m == 4 and self.fs.get_selected() == 0)
         )
         self.sumrow.set_visible(advanced and m < 4)
-        self.start.set_sensitive(self.busy or bool(d and (m >= 4 or self.path)))
+        self.start.set_sensitive(self.busy or bool(d and (m >= 4 or self.image_ok)))
+        if not self.busy and not self.message:
+            self.status.set_text(
+                _("Connect a drive")
+                if not d
+                else (
+                    _("Ready to write")
+                    if m >= 4 or self.image_ok
+                    else _("Waiting for an image")
+                )
+            )
         if not self.busy:
             self.start.set_label(MODES[m] if m >= 4 else _("Start"))
 
@@ -287,8 +404,11 @@ class Window(Adw.ApplicationWindow):
         self.path = path
         self.sums = None
         self.sumrow.set_subtitle("")
-        self.image.set_title(Path(path).name)
-        self.image.set_subtitle(_("Checking image"))
+        self.message = None
+        self.image_ok = False
+        self.headline.set_text(Path(path).name)
+        self.browse.set_text(_("Replace"))
+        self.caption.set_text(_("Checking image"))
 
         def inspect():
             try:
@@ -319,11 +439,19 @@ class Window(Adw.ApplicationWindow):
                             ],
                         )
                     )
+                ok = True
             except Exception as e:
                 desc = _(str(e))
-            GLib.idle_add(
-                lambda: self.image.set_subtitle(desc) if self.path == path else None
-            )
+                ok = False
+
+            def result():
+                if self.path == path:
+                    self.image_ok = ok
+                    self.caption.set_text(desc)
+                    self.image.set_tooltip_text(path + "\n" + desc)
+                    self.update()
+
+            GLib.idle_add(result)
 
         threading.Thread(target=inspect, daemon=True).start()
         self.update()
@@ -391,6 +519,8 @@ class Window(Adw.ApplicationWindow):
             return
         self.busy = True
         self.stop = threading.Event()
+        self.history_btn.set_sensitive(False)
+        self.start.add_css_class("cancel")
         self.menu.set_sensitive(False)
         self.form.set_sensitive(False)
         self.start.set_label(_("Cancel"))
@@ -444,6 +574,9 @@ class Window(Adw.ApplicationWindow):
 
     def finish(self, result, args, model):
         self.busy = False
+        self.history_btn.set_sensitive(True)
+        self.message = result
+        self.start.remove_css_class("cancel")
         self.menu.set_sensitive(True)
         self.form.set_sensitive(True)
         self.bar.hide()
@@ -501,7 +634,6 @@ class Window(Adw.ApplicationWindow):
                 "notify::selected", lambda w, p, k=key: save(k, w.get_selected())
             )
         for k, title, default in [
-            ("verify", _("Verifying"), True),
             ("notify", _("Notifications"), True),
             ("eject", _("Power off"), False),
             ("advanced", _("Advanced"), False),

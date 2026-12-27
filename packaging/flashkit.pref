@@ -1,0 +1,7 @@
+Package: flashkit
+Pin: release o=FlashKit,n=beta
+Pin-Priority: 500
+
+Package: *
+Pin: release o=FlashKit
+Pin-Priority: -1

@@ -208,3 +208,30 @@ msgstr ""
 
 msgid "Bad label"
 msgstr "Use 1–11 ASCII letters, digits, spaces, hyphens or underscores."
+
+msgid "Choose a disk image"
+msgstr "Choose a disk image"
+
+msgid "Drop files here"
+msgstr "Drop an ISO, IMG, XZ, GZ or BZ2 file here"
+
+msgid "Browse"
+msgstr "Browse"
+
+msgid "Replace"
+msgstr "Replace"
+
+msgid "Write settings"
+msgstr "Write settings"
+
+msgid "Verify after writing"
+msgstr "Verify after writing"
+
+msgid "Waiting for an image"
+msgstr "Waiting for an image"
+
+msgid "Ready to write"
+msgstr "Ready to write"
+
+msgid "No devices"
+msgstr "No devices"

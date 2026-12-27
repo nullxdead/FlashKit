@@ -11,7 +11,7 @@ Ubuntu 26.04.1 x86_64, 2026-12-27. Development build from RELEASE.json.
 | GUI | X11 screenshots in English, Ukrainian and Russian. Light and dark styles, repeated launch, 2× scale, settings, history, log and About opened. Real USB enumeration and simulated changes to the device list. Desktop and command launch tested. |
 | Packaging | lintian on both DEBs, desktop-file-validate, offline AppStream check, APT dependency simulation, signed local repository with temporary test key, PackageKit installation, isolated dpkg reinstall and removal. |
 | Flatpak | GNOME 51. Built both bundles. Installed and removed x86_64 in an isolated user profile, enumerated USB through UDisks2, checked a temporary FAT32 layout and helper availability. Manifest and AppStream checks passed after repository publication. |
-| Snap | Both architectures packaged with snap pack and checked with --check-skeleton. No installation or store review. |
+| Snap | Both architectures packaged with snap pack and checked with --check-skeleton. Store checks passed on revisions 2 and 3. AMD64 GTK and filesystem helpers tested against core24 with GNOME and Mesa content, ARM64 helpers under QEMU. Both Store hashes matched. The complete installed snap was not tested. |
 
 ## Before public release
 

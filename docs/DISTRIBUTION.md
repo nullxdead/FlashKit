@@ -1,6 +1,6 @@
 # Distribution checklist
 
-The [beta archive](https://nullxdead.github.io/FlashKit/) is live. Both DEBs were retrieved and verified with APT. Store commands below are future targets.
+The [beta archive](https://nullxdead.github.io/FlashKit/) is live. Both DEBs were retrieved and verified with APT. Snap Store latest/beta is live for AMD64 and ARM64.
 
 ## APT
 
@@ -41,7 +41,7 @@ packaging/bundle.sh "$roots"
 
 DEBs ship only architecture-independent Python and resources with native system dependencies. The helper scripts extract architecture-specific binaries from signed Ubuntu Noble package indexes for the standalone Snap and Flatpak. Retain matching source archives and copyright notices for third-party components before distributing. The local snap pack path uses the GNOME content provider. The separate Snapcraft recipe needs an actual Snapcraft build test.
 
-## Snap Store draft
+## Snap Store
 
 **FlashKit** — Create bootable USB drives with ease.
 
@@ -49,9 +49,9 @@ FlashKit is a modern, native and open-source USB flashing utility for Linux. Cre
 
 GPL-3.0-or-later · [Website](https://github.com/nullxdead/FlashKit) · [Issues](https://github.com/nullxdead/FlashKit/issues)
 
-Use data/512.png, docs/banner.png and the three screenshots. Reserve flashkit using the publisher account. If unavailable, review flashkit-usb. A public lookup returning no snap does not guarantee name availability. Keep strict confinement. Request review for [udisks2](https://snapcraft.io/docs/reference/interfaces/udisks2-interface/). The application lists external devices and requests an exclusive descriptor for a confirmed target under host Polkit. It does not need an unrestricted block-devices plug. Desktop and display plugs serve GTK, home and removable-media allow selecting local images. Test manual connections before requesting automatic access.
+Use data/512.png, docs/banner.png and the three screenshots. The public name flashkit is registered. Revisions 2 and 3 were released in latest/beta. Keep strict confinement. Request review for [udisks2](https://snapcraft.io/docs/reference/interfaces/udisks2-interface/). The application lists external devices and requests an exclusive descriptor for a confirmed target under host Polkit. It does not need an unrestricted block-devices plug. Desktop and display plugs serve GTK, home and removable-media allow selecting local images. Test manual connections before requesting automatic access.
 
-After successful review and installation tests, enable SNAP_APPROVED with restricted SNAPCRAFT_STORE_CREDENTIALS. Target commands after publication:
+After successful review and installation tests, enable SNAP_APPROVED with restricted SNAPCRAFT_STORE_CREDENTIALS. Current commands:
 
 ```sh
 sudo snap install flashkit --beta

@@ -1,6 +1,6 @@
 # Distribution checklist
 
-These are maintainer instructions. No public installation endpoint is verified yet.
+The [beta archive](https://nullxdead.github.io/FlashKit/) is live. Both DEBs were retrieved and verified with APT. Store commands below are future targets.
 
 ## APT
 
@@ -8,7 +8,7 @@ The GitHub Pages archive is independent of Ubuntu and Debian. Configure Pages fo
 
 Set protected environment secrets APT_GPG_KEY and APT_SIGNING_FINGERPRINT for a dedicated signing subkey with access restricted to approved runs. Test import and signing in a temporary keyring. Never reuse a development test key. Review the beta job before enabling RELEASE_APPROVED. Confirm access to Pages and the archive after deployment.
 
-Only after publication, fetch the public key over HTTPS and compare the full fingerprint with an independently authenticated maintainer announcement. Stop on a mismatch or missing announcement.
+Fetch the public key over HTTPS and compare the full fingerprint with an independently authenticated maintainer announcement. Stop on a mismatch or missing announcement.
 
 ```sh
 wget -O flashkit.gpg https://nullxdead.github.io/FlashKit/apt/flashkit.gpg
@@ -59,13 +59,6 @@ sudo snap connect flashkit:udisks2
 sudo snap connect flashkit:removable-media
 ```
 
-## Flathub draft
+## Flatpak and Flathub
 
-Follow the [submission process](https://docs.flathub.org/docs/for-app-authors/submission). Generate a pinned source stanza with python3 packaging/flathub.py after tagging. Before submission, replace local sysroot staging with reproducible source modules for the filesystem tools and their dependencies. Check the pinned build with flathub-build, the manifest and repository linters. Confirm public links and test both architectures. Submit against new-pr only once the sandbox write path is verified.
-
-Permission rationale for review: the file chooser uses portals. UDisks2 system bus access supports removable drive inventory, mount checks, exclusive opening and power-off through host policy. Only graphics, display and IPC resources are requested otherwise. No network, host filesystem or host command execution is requested. Target commands after acceptance:
-
-```sh
-flatpak install flathub io.github.nullxdead.FlashKit
-flatpak run io.github.nullxdead.FlashKit
-```
+The manifest and standalone bundles are for local development. No Flathub submission has been made. The application, documentation, original graphics, packaging and manifest were generated with AI assistance throughout the initial development process. Under the [Flathub generative AI policy](https://docs.flathub.org/docs/for-app-authors/requirements/#generative-ai-policy), a human maintainer must independently author a compliant manifest without AI assistance, disclose AI-generated material, and handle submission and review personally. Do not submit this manifest or generated variants.

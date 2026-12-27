@@ -89,16 +89,13 @@ jobs:
             git -C "$RUNNER_TEMP/public" switch --orphan gh-pages
           fi
           packaging/apt.sh "$RUNNER_TEMP/public/apt"
-          (cd dist && sha256sum *.deb *.snap *.flatpak > SHA256SUMS)
-          gh release create "$GITHUB_REF_NAME" dist/* --verify-tag --prerelease --title "$(python3 release.py title)" --notes-file CHANGELOG.md
+          mkdir release-assets
+          for file in dist/*;do name=$(basename "$file"); cp "$file" "release-assets/${name//\~/.}"; done
+          (cd release-assets && sha256sum *.deb *.snap *.flatpak > SHA256SUMS)
+          gh release create "$GITHUB_REF_NAME" release-assets/* --verify-tag --prerelease --title "$(python3 release.py title)" --notes-file CHANGELOG.md
           git -C "$RUNNER_TEMP/public" add apt
           git -C "$RUNNER_TEMP/public" -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "Publish $GITHUB_REF_NAME"
           git -C "$RUNNER_TEMP/public" push origin HEAD:gh-pages
-          /usr/bin/python3 packaging/flathub.py > "$RUNNER_TEMP/io.github.nullxdead.FlashKit.yml"
-      - uses: actions/upload-artifact@v4
-        with:
-          name: flathub-review
-          path: ${{ runner.temp }}/io.github.nullxdead.FlashKit.yml
       - if: vars.SNAP_APPROVED == 'true'
         env:
           SNAPCRAFT_STORE_CREDENTIALS: ${{ secrets.SNAPCRAFT_STORE_CREDENTIALS }}

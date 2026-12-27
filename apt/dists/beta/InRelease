@@ -1,0 +1,36 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA512
+
+Architectures: amd64 arm64
+Codename: beta
+Components: main
+Date: Sun, 27 Dec 2026 19:09:42 +0000
+Origin: FlashKit
+Suite: beta
+MD5Sum:
+ 28cc4c0b06c3de3add2fbafae26d646b              794 main/binary-amd64/Packages
+ 64d1bf37732a3b202e5688c5b7b3b570              558 main/binary-amd64/Packages.gz
+ e405280b0bc20b0d987bf6156ddaccd0              794 main/binary-arm64/Packages
+ 1fe531d917fc4e3eeb651b9659cfe29a              560 main/binary-arm64/Packages.gz
+SHA1:
+ 880d6d62a54bcf22bc54db727d8162196c602e34              794 main/binary-amd64/Packages
+ 9c6418e5ee5671cc6a4979c6279636060242ee54              558 main/binary-amd64/Packages.gz
+ 41c6590d3e47edad2c4e86d477bddf943883dc4f              794 main/binary-arm64/Packages
+ 0814caa9c6ba5ed25a89ff1088fa9973824ede82              560 main/binary-arm64/Packages.gz
+SHA256:
+ 444b42c50a690d5ef60e3d8a6fc08212bedf15d18d844ca3537a9b1969a5aae7              794 main/binary-amd64/Packages
+ 7d7a1fc674ac96d07bee98cf5abe443e2c46ed34b0934c5ab6c9d210fe31083a              558 main/binary-amd64/Packages.gz
+ 4048c51101c279260f9bb8c270d105599b4854fdfe4c795583a2b0a66084a7de              794 main/binary-arm64/Packages
+ 4484400094d7fcac61063b8a5fcbae907b5074423a82ca37fa6f4be228e4eca8              560 main/binary-arm64/Packages.gz
+SHA512:
+ e4fb3861621db9b675b125bac25769a0a9b63231cb7c843ff6904a62c710dfaa98644c0562d36788a30ffa8ecf3a31cf0babec561031f9d3b10b1ef2d1097893              794 main/binary-amd64/Packages
+ 444808e35efdc9162ab421dcc581ecc793afdf5f5f2bfcfa46b204f49224ba94ac41e09fa8130f937bf7feb5f0715db6505984534baedfc4017ba6d35cf2758a              558 main/binary-amd64/Packages.gz
+ 1391533cdcd9b3dc247f0121e757b8eef49b064d450e8fcb1e5323a495b82349899f6ed06058cf520482840594d2dd39f30984547ebbb8c5039e731bb3536d24              794 main/binary-arm64/Packages
+ a351935a0e8cc24f2bda27211c9511e2915144d508415bf9554192eb4e359adb29ae5b3e857a9b5d90f0452ba42159d5f398dde8c5a7accd68010cd058788ff8              560 main/binary-arm64/Packages.gz
+-----BEGIN PGP SIGNATURE-----
+
+iHUEARYKAB0WIQSMcQKFQdGcbU98WWojQkZ+Tg2G1AUCazFidgAKCRAjQkZ+Tg2G
+1IclAQDfReHpJAZmBki+iACTZl8N6vGG4+bPY5JINb0x6lUAKQEA5B0EXz5yqMmU
+5WIvKeUC9UxyWjBnX4bTd2pk++ZqHQs=
+=NTFo
+-----END PGP SIGNATURE-----

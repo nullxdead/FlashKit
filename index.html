@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><meta charset=utf-8><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FlashKit · APT</title>
+<style>body{font:18px/1.6 system-ui;max-width:42em;margin:8vh auto;padding:1em;color:#29203a}a{color:#6334c7}code,pre{overflow-wrap:anywhere;white-space:pre-wrap;background:#f2eefc;padding:.2em}pre{padding:1em}img{width:86px}</style>
+<img alt="" src="https://raw.githubusercontent.com/nullxdead/FlashKit/main/data/icon.svg">
+<h1>FlashKit · Beta</h1><p>Flash anything. Boot anywhere.</p>
+<p>Independent APT repository for AMD64 and ARM64. Experimental builds for disposable drives. Read the <a href="https://github.com/nullxdead/FlashKit">project notes</a> first. Physical writes and Windows installation need further testing.</p>
+<h2>Verify the signing key</h2>
+<pre>wget https://nullxdead.github.io/FlashKit/apt/flashkit.gpg
+gpg --show-keys --fingerprint flashkit.gpg</pre>
+<p>Compare the full fingerprint with an independently trusted copy before continuing.</p>
+<code>8C71 0285 41D1 9C6D 4F7C 596A 2342 467E 4E0D 86D4</code>
+<h2>Install the beta</h2>
+<pre>sudo install -Dm644 flashkit.gpg /etc/apt/keyrings/flashkit.gpg
+wget https://nullxdead.github.io/FlashKit/apt/flashkit.sources
+cat flashkit.sources
+sudo install -Dm644 flashkit.sources /etc/apt/sources.list.d/flashkit.sources
+sudo apt update
+sudo apt install flashkit</pre>
+<p>The source must use HTTPS, suite beta, component main and Signed-By /etc/apt/keyrings/flashkit.gpg. Update with <code>sudo apt upgrade</code> and remove with <code>sudo apt remove flashkit</code>.</p></html>

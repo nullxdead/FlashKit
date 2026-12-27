@@ -1,0 +1,18 @@
+Package: flashkit
+Version: 1.0.0~beta.1
+Architecture: amd64
+Maintainer: 0xdead <256448078+nullxdead@users.noreply.github.com>
+Installed-Size: 160
+Depends: python3 (>= 3.10), python3-gi, gir1.2-gtk-4.0 (>= 4.10), gir1.2-adw-1 (>= 1.4), udisks2, polkitd, fdisk, dosfstools, mtools, ntfs-3g, exfatprogs, 7zip, wimtools
+Filename: pool/beta/flashkit_1.0.0~beta.1_amd64.deb
+Size: 69868
+MD5sum: 4bfa210eafe6575f9777181a018e222c
+SHA1: 134d05f53aef59332379a2c309af2f40e5d473b7
+SHA256: ad21d987135a1ef3f5ec3577f59338a25bf42f0ce0ee862bbb594ff3e62dac03
+Section: utils
+Priority: optional
+Homepage: https://github.com/nullxdead/FlashKit
+Description: create bootable USB drives
+ Write compressed Linux images and prepare FAT32 UEFI installation
+ media with a native GTK interface. Verify writes with SHA256.
+

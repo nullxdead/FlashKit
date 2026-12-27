@@ -1,0 +1,20 @@
+app-id: io.github.nullxdead.FlashKit
+runtime: org.gnome.Platform
+runtime-version: '51'
+sdk: org.gnome.Sdk
+command: flashkit
+finish-args:
+  - --share=ipc
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+  - --system-talk-name=org.freedesktop.UDisks2
+modules:
+  - name: flashkit
+    buildsystem: simple
+    build-commands:
+      - ./build.sh install "" /app
+    sources:
+      - type: dir
+        path: .
+        skip: [.git, dist, .flatpak-builder, build-dir, locale, __pycache__]

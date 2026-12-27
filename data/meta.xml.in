@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+ <id>io.github.nullxdead.FlashKit</id>
+ <name>FlashKit</name>
+ <summary>Create bootable USB drives</summary>
+ <summary xml:lang="ru">Создание загрузочных USB-накопителей</summary>
+ <summary xml:lang="uk">Створення завантажувальних USB-накопичувачів</summary>
+ <metadata_license>CC0-1.0</metadata_license>
+ <project_license>GPL-3.0-or-later</project_license>
+ <developer id="io.github.nullxdead"><name>0xdead</name></developer>
+ <description>
+ <p>Write hybrid Linux ISO files and compressed disk images to removable drives. Verify the written data using SHA256 and review your operation history offline.</p>
+ <p xml:lang="ru">Записывайте гибридные ISO Linux и сжатые образы на съёмные накопители. Проверяйте запись по SHA256 и просматривайте историю без интернета.</p>
+ <p xml:lang="uk">Записуйте гібридні ISO Linux і стиснені образи на знімні накопичувачі. Перевіряйте запис за SHA256 та переглядайте історію без інтернету.</p>
+ </description>
+ <launchable type="desktop-id">io.github.nullxdead.FlashKit.desktop</launchable>
+ <url type="homepage">https://github.com/nullxdead/FlashKit</url>
+ <url type="bugtracker">https://github.com/nullxdead/FlashKit/issues</url>
+ <content_rating type="oars-1.1"/>
+ <screenshots><screenshot type="default"><image>https://raw.githubusercontent.com/nullxdead/FlashKit/main/docs/en.png</image></screenshot></screenshots>
+ <releases><release version="@VERSION@" date="@DATE@" type="development"/></releases>
+</component>

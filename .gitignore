@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+*.mo
+.flatpak-builder/
+build-dir/
+dist/
+*.deb
+*.flatpak
+*.snap
+*.gpg
+*.asc
+*.key
+.env*

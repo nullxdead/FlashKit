@@ -1,10 +1,11 @@
 -----BEGIN PGP SIGNED MESSAGE-----
 Hash: SHA512
 
+Acquire-By-Hash: yes
 Architectures: amd64 arm64
 Codename: stable
 Components: main
-Date: Sun, 27 Dec 2026 19:09:42 +0000
+Date: Sun, 27 Dec 2026 19:30:36 +0000
 Origin: FlashKit
 Suite: stable
 MD5Sum:
@@ -29,8 +30,8 @@ SHA512:
  1b46b9b08d5b338be9d732a1724795b2eab63daffde377218727c90857b79fe6a47bceed495117fcde60f7339812ef75ef4c69f82dd79fb69b6cbf8006b521f2               20 main/binary-arm64/Packages.gz
 -----BEGIN PGP SIGNATURE-----
 
-iHUEARYKAB0WIQSMcQKFQdGcbU98WWojQkZ+Tg2G1AUCazFidgAKCRAjQkZ+Tg2G
-1NkVAQCLHSpFGseq665g8hepD0c3MI1/9rKbwlxAHW3UoUxGFQD/XaZ0ULjc9o4n
-dLter/xXhtxBfCuBq+zvX1Lur0RgZAw=
-=aZYx
+iHUEARYKAB0WIQSMcQKFQdGcbU98WWojQkZ+Tg2G1AUCazFnXAAKCRAjQkZ+Tg2G
+1PswAPwNWMJ/GbI+gpmX3w8SJIFGlewmeqPGXFUiTEH6Vj8aIwEA8qfpBRiuTQy0
+TXcPeMOaTINyhWhPPoG93o10b/IHuA8=
+=wXWq
 -----END PGP SIGNATURE-----

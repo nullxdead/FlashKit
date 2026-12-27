@@ -2,8 +2,11 @@
 <title>FlashKit · APT</title>
 <style>body{font:18px/1.6 system-ui;max-width:42em;margin:8vh auto;padding:1em;color:#29203a}a{color:#6334c7}code,pre{overflow-wrap:anywhere;white-space:pre-wrap;background:#f2eefc;padding:.2em}pre{padding:1em}img{width:86px}</style>
 <img alt="" src="https://raw.githubusercontent.com/nullxdead/FlashKit/main/data/icon.svg">
-<h1>FlashKit · Beta</h1><p>Flash anything. Boot anywhere.</p>
+<h1>FlashKit · 1.0 Beta 2</h1><p>Flash anything. Boot anywhere.</p>
 <p>Independent APT repository for AMD64 and ARM64. Experimental builds for disposable drives. Read the <a href="https://github.com/nullxdead/FlashKit">project notes</a> first. Physical writes and Windows installation need further testing.</p>
+<h2>Configure APT without installing the app</h2><p>Download the <a href="apt/flashkit-apt-source.deb">source configuration package</a>. It contains only the public key, package preferences and DEB822 source. Check its SHA256 against the release notes. Use either this package or the manual setup below.</p><pre>sudo apt install ./flashkit-apt-source.deb
+sudo apt update
+apt-cache policy flashkit</pre>
 <h2>Verify the signing key</h2>
 <pre>wget https://nullxdead.github.io/FlashKit/apt/flashkit.gpg
 gpg --show-keys --fingerprint flashkit.gpg</pre>

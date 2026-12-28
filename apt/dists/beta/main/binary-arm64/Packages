@@ -34,3 +34,39 @@ Description: create bootable USB drives
  Write compressed Linux images and prepare FAT32 UEFI installation
  media with a native GTK interface. Verify writes with SHA256.
 
+Package: flashkit
+Version: 1.0.0~beta.3
+Architecture: arm64
+Maintainer: 0xdead <256448078+nullxdead@users.noreply.github.com>
+Installed-Size: 172
+Depends: python3 (>= 3.10), python3-gi, gir1.2-gtk-4.0 (>= 4.10), gir1.2-adw-1 (>= 1.4), udisks2, polkitd, fdisk, dosfstools, mtools, ntfs-3g, exfatprogs, 7zip, wimtools
+Filename: pool/beta/flashkit_1.0.0~beta.3_arm64.deb
+Size: 72836
+MD5sum: 3905e0495e41087b94370e7038cc611a
+SHA1: a570164301241864f268bcf10a0d516c27721c19
+SHA256: 47fe3938c9be3d3613f17ef2be45ba690ee9ff34a526b627a44b34855a6cac77
+Section: utils
+Priority: optional
+Homepage: https://github.com/nullxdead/FlashKit
+Description: create bootable USB drives
+ Write compressed Linux images and prepare FAT32 UEFI installation
+ media with a native GTK interface. Verify writes with SHA256.
+
+Package: flashkit
+Version: 1.0.0~beta.4
+Architecture: arm64
+Maintainer: 0xdead <256448078+nullxdead@users.noreply.github.com>
+Installed-Size: 192
+Depends: python3 (>= 3.10), python3-gi, gir1.2-gtk-4.0 (>= 4.10), gir1.2-adw-1 (>= 1.4), udisks2, polkitd, fdisk, dosfstools, mtools, ntfs-3g, exfatprogs, 7zip, wimtools
+Filename: pool/beta/flashkit_1.0.0~beta.4_arm64.deb
+Size: 73356
+MD5sum: cb2f7d6526c24fd2344b512cb34606ac
+SHA1: 680922d889588a459a0a3801fd2dc05c8499fb5d
+SHA256: 12d914b326fbe4e8575ab4ea5a70cb731be136a35f49bc3d2b9bb716412108db
+Section: utils
+Priority: optional
+Homepage: https://github.com/nullxdead/FlashKit
+Description: create bootable USB drives
+ Write compressed Linux images and prepare FAT32 UEFI installation
+ media with a native GTK interface. Verify writes with SHA256.
+

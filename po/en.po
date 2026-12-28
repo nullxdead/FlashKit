@@ -235,3 +235,6 @@ msgstr "Ready to write"
 
 msgid "No devices"
 msgstr "No devices"
+
+msgid "Connect storage"
+msgstr "To access drives, run in a terminal"

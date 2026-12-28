@@ -22,7 +22,7 @@ else:
         if x.startswith("Maintainer: ")
     )
     Path("debian/changelog").write_text(
-        f"flashkit ({deb}) unstable; urgency=medium\n\n  * Redesign image selection and improve target handling.\n\n -- {maint}  {date} 00:00:00 +0000\n"
+        f"flashkit ({deb}) unstable; urgency=medium\n\n  * Fix Snap startup and ship private symbolic icons.\n\n -- {maint}  {date} 00:00:00 +0000\n"
     )
     for source, dest in [
         ("data/meta.xml.in", "data/io.github.nullxdead.FlashKit.metainfo.xml"),

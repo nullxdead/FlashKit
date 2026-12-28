@@ -28,3 +28,11 @@ GitHub Actions ran the automated suite and DEB checks on both native Ubuntu 24.0
 ## Beta 2
 
 The display test in tests/ui.py uses fixture device records. It checks the compact layout, image validation, selection persistence, removal while another drive remains, the six modes and the verification preference. It opens no block devices. Use GSK_RENDERER=cairo xvfb-run -a python3 tests/ui.py.
+
+## Beta 3
+
+Reproduced the session D-Bus name registration failure with the installed AMD64 Beta 2 Snap. Tested the corrected Python entry point in the installed strict profile with the GNOME and Mesa launchers. The 714-pixel window was visible and displayed the missing UDisks2 connection command. No device was opened for writing.
+
+## Beta 4
+
+The GNOME content provider in the installed Snap lacked four requested symbolic icons. Five application-owned SVGs now ship with the program. The UI test asserts that each is discoverable. Screenshots show the empty workspace, a selected Debian mini.iso in DD mode and the format settings. No target is needed to inspect these views.

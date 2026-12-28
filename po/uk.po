@@ -240,3 +240,6 @@ msgstr "Можна починати запис"
 
 msgid "No devices"
 msgstr "Немає пристроїв"
+
+msgid "Connect storage"
+msgstr "Для доступу до дисків виконайте у терміналі"

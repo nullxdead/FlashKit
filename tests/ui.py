@@ -15,6 +15,9 @@ with tempfile.TemporaryDirectory() as temp:
     app.register(None)
     with patch.object(a.Window, "refresh", lambda *x: False):
         w = a.Window(app)
+        theme = a.Gtk.IconTheme.get_for_display(w.get_display())
+        for name in ("folder", "drive", "mode", "check", "history"):
+            assert theme.has_icon("flashkit-" + name + "-symbolic"), name
         w.set_default_size(400, 620)
         w.present()
 

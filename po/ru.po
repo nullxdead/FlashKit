@@ -240,3 +240,6 @@ msgstr "Можно начинать запись"
 
 msgid "No devices"
 msgstr "Нет устройств"
+
+msgid "Connect storage"
+msgstr "Для доступа к дискам выполните в терминале"

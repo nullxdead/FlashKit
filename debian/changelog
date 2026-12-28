@@ -1,5 +1,5 @@
-flashkit (1.0.0~beta.2) unstable; urgency=medium
+flashkit (1.0.0~beta.4) unstable; urgency=medium
 
-  * Redesign image selection and improve target handling.
+  * Fix Snap startup and ship private symbolic icons.
 
- -- 0xdead <256448078+nullxdead@users.noreply.github.com>  Sun, 27 Dec 2026 00:00:00 +0000
+ -- 0xdead <256448078+nullxdead@users.noreply.github.com>  Mon, 28 Dec 2026 00:00:00 +0000

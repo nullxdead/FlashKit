@@ -6,6 +6,7 @@ gi.require_version("Adw", "1")
 gi.require_version("Gtk", "4.0")
 from gi.repository import Adw, Gtk, GLib, Gio, Gdk
 import core, jobs
+import subprocess
 
 ID = "io.github.nullxdead.FlashKit"
 HOME = Path(__file__).resolve().parent
@@ -62,8 +63,12 @@ class Window(Adw.ApplicationWindow):
         super().__init__(
             application=app, title="FlashKit", default_width=714, default_height=706
         )
+        Gtk.IconTheme.get_for_display(self.get_display()).add_search_path(
+            str(HOME / "data/icons")
+        )
         self.busy = False
         self.devices = []
+        self.device_error = ""
         self.reselect = False
         self.path = self.sums = None
         self.css = Gtk.CssProvider()
@@ -127,7 +132,7 @@ class Window(Adw.ApplicationWindow):
         header.pack_start(brand)
         header.pack_end(self.menu)
         self.history_btn = Gtk.Button(
-            icon_name="document-open-recent-symbolic", tooltip_text=_("History")
+            icon_name="flashkit-history-symbolic", tooltip_text=_("History")
         )
         self.history_btn.connect("clicked", lambda *_: self.history())
         header.pack_end(self.history_btn)
@@ -177,7 +182,7 @@ class Window(Adw.ApplicationWindow):
         browse = Gtk.Box(
             halign=Gtk.Align.START, margin_top=12, spacing=8, css_classes=["browse"]
         )
-        browse.append(Gtk.Image(icon_name="folder-open-symbolic"))
+        browse.append(Gtk.Image(icon_name="flashkit-folder-symbolic"))
         self.browse = Gtk.Label(label=_("Browse"))
         browse.append(self.browse)
         copy.append(browse)
@@ -205,7 +210,7 @@ class Window(Adw.ApplicationWindow):
         group = Adw.PreferencesGroup(title=_("Destination"))
         self.form.append(group)
         self.disk = combo(group, _("USB drive"), [_("No devices")])
-        self.disk.add_prefix(glyph("drive-removable-media-symbolic"))
+        self.disk.add_prefix(glyph("flashkit-drive-symbolic"))
         self.disk.connect("notify::selected", self.update)
         self.detail = Adw.ExpanderRow(title=_("Partitions"), use_markup=False)
         self.layout_info = Adw.ActionRow(title=_("Partitions"), use_markup=False)
@@ -214,11 +219,11 @@ class Window(Adw.ApplicationWindow):
         group = Adw.PreferencesGroup(title=_("Write settings"))
         self.form.append(group)
         self.mode = combo(group, _("Mode"), MODES)
-        self.mode.add_prefix(glyph("preferences-system-symbolic"))
+        self.mode.add_prefix(glyph("flashkit-mode-symbolic"))
         self.verify = Adw.SwitchRow(
             title=_("Verify after writing"), active=prefs.get("verify", True)
         )
-        self.verify.add_prefix(glyph("security-high-symbolic"))
+        self.verify.add_prefix(glyph("flashkit-check-symbolic"))
         self.verify.connect("notify::active", self.toggle_verify)
         group.add(self.verify)
         self.options = Adw.PreferencesGroup()
@@ -298,9 +303,28 @@ class Window(Adw.ApplicationWindow):
 
             def scan():
                 try:
+                    if (
+                        os.getenv("SNAP")
+                        and subprocess.run(
+                            ["snapctl", "is-connected", "udisks2"],
+                            timeout=3,
+                            capture_output=True,
+                        ).returncode
+                    ):
+                        GLib.idle_add(
+                            self.found,
+                            [],
+                            _("Connect storage")
+                            + "\nsudo snap connect flashkit:udisks2",
+                        )
+                        return
                     GLib.idle_add(self.found, core.disks(), "")
                 except Exception as e:
-                    GLib.idle_add(self.found, [], str(e))
+                    GLib.idle_add(
+                        self.found,
+                        [],
+                        _("Sandbox") + " " + str(e) if SANDBOX else str(e),
+                    )
 
             threading.Thread(target=scan, daemon=True).start()
         return True
@@ -309,8 +333,9 @@ class Window(Adw.ApplicationWindow):
         self.scanning = False
         if self.busy:
             return
-        if error:
-            self.status.set_text(_("Sandbox") + " " + error if SANDBOX else error)
+        if self.device_error != error:
+            self.device_error = error
+            self.update()
         if items != self.devices:
             chosen = self.target()
             self.devices = items
@@ -364,7 +389,9 @@ class Window(Adw.ApplicationWindow):
         )
         self.sumrow.set_visible(advanced and m < 4)
         self.start.set_sensitive(self.busy or bool(d and (m >= 4 or self.image_ok)))
-        if not self.busy and not self.message:
+        if not self.busy and self.device_error:
+            self.status.set_text(self.device_error)
+        elif not self.busy and not self.message:
             self.status.set_text(
                 _("Connect a drive")
                 if not d
@@ -728,6 +755,13 @@ class Window(Adw.ApplicationWindow):
 if __name__ == "__main__":
     if not os.getuid():
         raise SystemExit("Do not run FlashKit as root")
-    app = Adw.Application(application_id=ID)
+    # Strict snaps cannot claim our reverse-DNS name on the session bus.
+    # UDisks2 exclusive descriptors still serialize access to a target.
+    flags = (
+        Gio.ApplicationFlags.NON_UNIQUE
+        if os.getenv("SNAP")
+        else Gio.ApplicationFlags.FLAGS_NONE
+    )
+    app = Adw.Application(application_id=ID, flags=flags)
     app.connect("activate", lambda a: (a.get_active_window() or Window(a)).present())
-    app.run()
+    raise SystemExit(app.run())

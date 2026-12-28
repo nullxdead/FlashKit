@@ -9,6 +9,8 @@ install_app(){
  install -d "$app/data" "$root/bin"
  install -m644 core.py jobs.py main.py RELEASE.json "$app"
  install -m644 data/icon.svg data/flight.svg data/style.css "$app/data"
+ install -d "$app/data/icons"
+ install -m644 data/icons/*.svg "$app/data/icons/"
  for lang in po/*.po; do
   l=$(basename "$lang" .po)
   mkdir -p "$app/locale/$l/LC_MESSAGES"
